@@ -1,8 +1,8 @@
 # Single-particle aluminium combustion model
 
-This repository provides a python-based model, which predicts how the aluminium-core mass and condensed alumina mass of a burning aluminum particle evolve in a stagnant O₂/N₂ environment and calcuates the burn time. It combines a reduced-order model (ROM) with three pretrained Gaussian process regression (GPR) models for predicting aluminium evaporation and alumina deposition rates. A detailed description of the models is provided in the following publicaiton. Please cite it when using these models.
+This repository provides a Python-based model, which predicts how the aluminium-core mass and condensed alumina mass of a burning aluminum particle evolve in a stagnant O₂/N₂ environment and calculates the particle burn time. It combines a reduced-order model (ROM) with three pretrained Gaussian process regression (GPR) models for predicting aluminium evaporation and alumina deposition rates. A detailed description of the models is provided in the following publication. Please cite it when using these models.
 
-Hongchao Chu, Mingren Gao, Alberto Procacci, Fabian Sewerin, Hesheng Bao,Mahsa Salehi Mobarakeh, M. Reza Kholghy, Alessandro Parente, and Heinz Pitsch. A data-driven physics-based hybrid multi-fidelity model for aluminumparticle combustion. Proceedings of the Combustion Institute, 2026. https://doi.org/10.1016/j.proci.2026.106884
+Hongchao Chu, Mingren Gao, Alberto Procacci, Fabian Sewerin, Hesheng Bao, Mahsa Salehi Mobarakeh, M. Reza Kholghy, Alessandro Parente, and Heinz Pitsch. A data-driven physics-based hybrid multi-fidelity model for aluminum particle combustion. Proceedings of the Combustion Institute, 2026. https://doi.org/10.1016/j.proci.2026.106884
 
 ## Files
 
@@ -14,7 +14,7 @@ Keep these five files in the same directory.
 | [compact_gpr.py](compact_gpr.py) | Loads the compact GPR models and rebuilds their Cholesky factors in memory. |
 | `gpr_mdot_prime_prime_evap_model_single.joblib` | GPR model for aluminium evaporation correction for both radius regimes. |
 | `gpr_mdot_prime_prime_dep_model_s.joblib` | GPR model for alumina deposition correction for an aluminium-core radius below 3 µm. |
-| `gpr_mdot_prime_prime_dep_model_b.joblib` | GPR model lfor alumina deposition correction for an aluminium-core radius of 3 µm or more. |
+| `gpr_mdot_prime_prime_dep_model_b.joblib` | GPR model for alumina deposition correction for an aluminium-core radius of 3 µm or more. |
 
 ## Installation and first run
 
