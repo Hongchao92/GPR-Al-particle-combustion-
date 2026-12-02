@@ -47,11 +47,11 @@ The initial radial oxide thickness is `(d_total - d_core) / 2`, which is 4 nm fo
 
 ## Output
 
-Each run overwrites `t_burning.csv` in the **current working directory**. The default case produced the following file.
+Each run overwrites `t_burning.csv` in the **current working directory**. The default case produces the following output.
 
 ```csv
 t_burning [s]
 7.546896311e-03
 ```
 
-The CSV records the **termination time** in seconds. The console reports the termination reason and remaining aluminium mass. In the default run, `efficiency threshold (within step)` means the aluminium mass reached zero within the final time step. A run can also end without all aluminium is consumed, if for example, oxide coverage exceeds 99% or the solver reaches `max_steps`.
+The CSV records the **termination time** in seconds. The console reports the termination reason and remaining aluminium mass. In the default run, `efficiency threshold (within step)` means the aluminium mass reached zero within the final time step. A run can also end without consuming all aluminium if, for example, oxide coverage exceeds 99% or the solver reaches `max_steps`.
