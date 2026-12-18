@@ -1,8 +1,61 @@
-# Single-particle aluminium combustion model
+# Hybrid multi-fidelity model for aluminum particle combustion
 
-This repository provides a Python-based model, which predicts how the aluminium-core mass and condensed alumina mass of a burning aluminum particle evolve in a stagnant O₂/N₂ environment and calculates the particle burn time. It combines a reduced-order model (ROM) with three pretrained Gaussian process regression (GPR) models for predicting aluminium evaporation and alumina deposition rates. A detailed description of the models is provided in the following publication. Please cite it when using these models.
+This repository provides a Python implementation of a hybrid
+multi-fidelity model for single-particle aluminum combustion in
+quiescent O₂/N₂ atmospheres. The model combines a physics-based
+reduced-order model (ROM) with three pretrained Gaussian process
+regression (GPR) models to predict aluminum evaporation and alumina
+deposition rates.
 
-Hongchao Chu, Mingren Gao, Alberto Procacci, Fabian Sewerin, Hesheng Bao, Mahsa Salehi Mobarakeh, M. Reza Kholghy, Alessandro Parente, and Heinz Pitsch. A data-driven physics-based hybrid multi-fidelity model for aluminum particle combustion. Proceedings of the Combustion Institute, 2026. https://doi.org/10.1016/j.proci.2026.106884
+The model predicts the temporal evolution of the aluminum core mass
+and condensed alumina mass, as well as the particle burn time.
+
+## Publication
+
+A detailed description of the modeling framework, its development,
+and validation is provided in the following publication. If you use
+this model in your research, please cite:
+
+Hongchao Chu, Mingren Gao, Alberto Procacci, Fabian Sewerin,
+Hesheng Bao, Mahsa Salehi Mobarakeh, M. Reza Kholghy,
+Alessandro Parente, and Heinz Pitsch.
+
+**A data-driven physics-based hybrid multi-fidelity model for
+aluminum particle combustion.**
+
+*Proceedings of the Combustion Institute*, 2026.
+
+https://doi.org/10.1016/j.proci.2026.106884
+
+## Model updates and reproducibility
+
+### Original implementation (v1.0.0)
+
+The original implementation used to generate all results reported
+in the publication is available under the tag
+[v1.0.0](https://github.com/Hongchao92/GPR-Al-particle-combustion-/tree/v1.0.0).
+
+For reproduction of the published results, please use this version.
+
+### Updated implementation (main)
+
+The updated implementation incorporates two modifications relative
+to the published version:
+
+- **Diffusion coefficient:** In the original ROM, the diffusivity of
+  aluminum vapor was approximated by the binary diffusion coefficient
+  of Al/O₂. In the updated implementation, the binary diffusion
+  coefficient of Al/N₂ is used instead. This alternative approximation
+  is motivated by the predominance of nitrogen in air. Both approximations represent
+  modeling assumptions.
+
+- **Computational efficiency:** The three GPR models have been
+  retrained using fewer training samples to reduce the computational
+  cost of model evaluation.
+
+As a result of these modifications, predictions obtained with the
+updated implementation may differ from those reported in the
+publication.
 
 ## Files
 
@@ -51,7 +104,7 @@ Each run overwrites `t_burning.csv` in the **current working directory**. The de
 
 ```csv
 t_burning [s]
-7.546896311e-03
+9.625874504e-03
 ```
 
 The CSV records the **termination time** in seconds. The console reports the termination reason and remaining aluminium mass. In the default run, `efficiency threshold (within step)` means the aluminium mass reached zero within the final time step. A run can also end without consuming all aluminium if, for example, oxide coverage exceeds 99% or the solver reaches `max_steps`.

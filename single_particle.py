@@ -14,7 +14,7 @@ particle temperature is set by the Clausius-Clapeyron equilibrium iteration.
 The fixed formulation uses:
 
 * O2 as oxidizer and N2 as the inert balance gas;
-* binary Al-O2 diffusivity evaluated at the particle temperature;
+* binary Al-N2 diffusivity evaluated at the particle temperature;
 * surface gas density and far-field mixture heat capacity;
 * a Clausius-Clapeyron equilibrium iteration for particle temperature; and
 * oxide-cap geometry to reduce the uncovered area available for diffusion.
@@ -89,7 +89,7 @@ Y = {
 # ------------------------------------------------------------
 dt = 1.0e-5             # Fixed RK2 time-step size [s]
 max_steps = 10000000    # Safety limit on the number of RK2 steps
-print_interval = 10000  # Print one diagnostic line every N completed steps
+print_interval = 10  # Print one diagnostic line every N completed steps
 EPS = 1e-16             # Denominator/comparison guard; it is not a model parameter
 
 
@@ -247,6 +247,10 @@ def diff_coeff(T, species1, species2, P):
     well depths are expressed as ``epsilon/k_B`` [K], diameters in angstrom,
     and molar masses in g/mol. The numerical prefactor is consistent with
     those units and returns ``D_12`` in m²/s.
+    # Neufeld, P. D., Janzen, A. R., and Aziz, R. A. (1972). Empirical Equations to Calculate 16 of the Transport Collision Integrals Ω(l, s)* 
+    # for the Lennard–Jones (12–6) Potential. The Journal of Chemical Physics, 57(3), 1100–1102. DOI 10.1063/1.1678363
+    # Svehla, R. A. (1962). Estimated Viscosities and Thermal Conductivities of Gases at High Temperatures. NASA Technical Report R-132, 
+    # Lewis Research Center, Cleveland, Ohio. NASA Technical Reports Server
     """
     # Species transport properties for diffusivity:
     #   eps (ε)  → LJ well depth (ε/kB) in [K]
@@ -376,9 +380,9 @@ def calc_oxidecapcoverage_new(T, mox, mal, theta0, d_Al,tol=None,
     rhoal = 3226.0 - 0.604 * T
     rhoox = 3056.0 - 0.97 * (T - 2327.0)
 
-    sigmaal   = 0.84
-    sigmaox   = 0.6
-    sigmaalox = 0.44
+    sigmaal   = 0.580
+    sigmaox   = 0.618
+    sigmaalox = 0.496
 
     Vox  = mox / rhoox
     Val  = mal / rhoal
@@ -509,7 +513,7 @@ def calc_oxidecapcoverage_new(T, mox, mal, theta0, d_Al,tol=None,
 
             # df/dalpha = dnum/den - num/den^2 * dden
             df_da = dnum*inv_den - num*(inv_den*inv_den)*dden
-            df_dt = -df_da * deg2rad 
+            df_dt = -df_da * deg2rad  # d(alpha)/d(theta) = -1
 
             theta -= falpha / (df_dt if abs(df_dt) > 1e-30 else math.copysign(1e-30, df_dt))
             if math.isnan(theta):
@@ -766,13 +770,13 @@ def thermpropavg(
 
 
 def compute_Dij(Tp: float, Pambient: float) -> float:
-    """Return binary Al-O2 diffusivity at surface conditions [m²/s].
+    """Return binary Al-N2 diffusivity at surface conditions [m²/s].
 
     ``Tp`` is the particle/surface temperature [K] and ``Pambient`` is the
     absolute ambient pressure [Pa]. Keeping the species pair here guarantees
-    consistent Al-O2 transport at every full-step and midpoint evaluation.
+    consistent Al-N2 transport at every full-step and midpoint evaluation.
     """
-    return diff_coeff(Tp, "Al", "O2", Pambient)
+    return diff_coeff(Tp, "Al", "N2", Pambient)
 
 
 # ====================================================================================================
@@ -874,7 +878,7 @@ avgYI_s_  = max(0.0, 1.0 - avgYox_s_)  # Average surface mass fraction of inert 
 # ========================================================================
 # One iteration performs the following operations:
 #   1. Reconstruct full-step particle geometry and surface composition.
-#   2. Evaluate surface properties, thermochemistry, and Al-O2 diffusion.
+#   2. Evaluate surface properties, thermochemistry, and Al-N2 diffusion.
 #   3. Solve oxide-cap geometry and analytical evaporation/deposition fluxes.
 #   4. Subtract the relevant GPR correction from each analytical flux.
 #   5. Form an RK2 half-step state using the resulting full-step slopes.
